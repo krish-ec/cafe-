@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0d12">
+<title>Midnight Brew</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="moon" aria-hidden="true"></div>
+  <h1 id="name"></h1>
+  <p id="tagline"></p>
+  <div class="fog" aria-hidden="true"></div>
+</header>
+<nav aria-label="Menu categories"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="menu"></main>
+
+<div class="wrap" id="orderPage" hidden>
+  <div class="moon" aria-hidden="true"></div>
+  <h2 id="hello"></h2>
+  <p class="note" id="greet"></p>
+  <div id="summary"></div>
+  <div class="total"><span>Total</span><span id="due"></span></div>
+  <a class="btn full" id="send" target="_blank" rel="noopener">Send order to kitchen on WhatsApp</a>
+  <div class="slider" id="slider">
+    <div class="fill" id="fill"></div>
+    <span>Slide to pay with GPay</span>
+    <button type="button" class="primary" id="knob" aria-label="Pay with GPay">»</button>
+  </div>
+  <div id="after" class="center" hidden>
+    <p id="afterText" role="status"></p>
+    <a class="btn primary full" id="gpay">Open GPay again</a>
+    <a class="btn full" id="anyUpi">Pay with another UPI app</a>
+    <button type="button" class="full" id="copy">Copy UPI ID</button>
+  </div>
+  <button type="button" class="full" id="cash">Pay cash at the desk</button>
+  <p class="center" id="cashText" role="status"></p>
+  <button type="button" class="full" id="back">Back to menu</button>
+  <button type="button" class="full" id="again">Start a new order</button>
+</div>
+
+<div id="bar" hidden><button class="primary full" id="openCart"><span id="count"></span><span id="barTotal"></span></button></div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="head"><h2 id="sheetTitle"></h2><button type="button" id="close">Close</button></div>
+
+  <div id="cartView">
+    <div id="lines"></div>
+    <div class="total"><span>Total</span><span id="total"></span></div>
+    <form id="form">
+      <label for="cust">Your name<input id="cust" autocomplete="name" maxlength="40"></label>
+      <label for="table">Table number<input id="table" inputmode="numeric" maxlength="4"></label>
+      <label for="msg">Note for the kitchen (optional)<input id="msg" maxlength="120"></label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="primary full">Place order</button>
+    </form>
+  </div>
+
+</dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>
