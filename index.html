@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafaf7">
+<title>Brew &amp; Slice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
+<div id="prog" aria-hidden="true"></div>
+
+<div id="splash" aria-hidden="true"><div class="loader" id="splashLoader"></div><p id="splashName"></p></div>
+<header class="wrap top">
+  <div class="hero-pz" id="heroPz" aria-hidden="true"></div>
+  <h1 id="name"></h1>
+  <p id="tagline"></p>
+</header>
+<nav aria-label="Menu categories"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="menu"></main>
+
+<div class="wrap" id="orderPage" hidden>
+  <span class="tag">Order</span>
+  <h2 id="hello"></h2>
+  <p class="note" id="greet"></p>
+  <div id="summary"></div>
+  <div class="total"><span>Total</span><span id="due"></span></div>
+  <a class="btn full" id="send" target="_blank" rel="noopener">Send order to kitchen on WhatsApp</a>
+  <div class="slider" id="slider">
+    <div class="fill" id="fill"></div>
+    <span>Slide to pay with GPay</span>
+    <button type="button" class="primary" id="knob" aria-label="Pay with GPay">»</button>
+  </div>
+  <div id="after" class="center" hidden>
+    <p id="afterText" role="status"></p>
+    <a class="btn primary full" id="gpay">Open GPay again</a>
+    <button type="button" class="primary full" id="paid">I have completed the payment</button>
+    <a class="btn full" id="anyUpi">Pay with another UPI app</a>
+    <button type="button" class="full" id="copy">Copy UPI ID</button>
+  </div>
+  <button type="button" class="full" id="cash">Pay cash at the desk</button>
+  <p class="center" id="cashText" role="status"></p>
+  <button type="button" class="full" id="back">Back to menu</button>
+  <button type="button" class="full" id="again">Start a new order</button>
+</div>
+
+<div class="wrap" id="statusPage" hidden>
+  <div id="processing" class="center">
+    <div class="loader" id="procLoader" aria-hidden="true"></div>
+    <h2 id="procTitle"></h2>
+    <p class="note" id="procMsg" role="status"></p>
+  </div>
+  <div id="done" hidden>
+    <div class="okwrap" aria-hidden="true"><i class="r1"></i><i class="r2"></i><svg class="check" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-23"/></svg></div>
+    <h2 id="doneTitle"></h2>
+    <p class="note center" id="doneSub" role="status"></p>
+    <div class="receipt" id="receipt" hidden></div>
+    <div class="scene" id="scene"></div>
+    <h3 id="stageTitle"></h3>
+    <p class="note" id="stageSub"></p>
+    <ol class="track" id="track" aria-hidden="true"><i class="tfill" id="tfill"></i><li><b>🧾</b>Confirmed</li><li><b>🔥</b>Baking</li><li><b>🛵</b>On the way</li><li><b>🍕</b>At table</li></ol>
+    <div class="seg" id="seg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="etaring" id="etaring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/><circle class="fg" id="efg" cx="32" cy="32" r="28"/></svg><b id="esec"></b></div>
+    <p class="eta" id="eta"></p>
+    <div id="arrived" hidden>
+      <h3>Your food has reached your table</h3>
+      <p class="note" id="enjoy"></p>
+      <p class="note" style="margin-top:16px">How was it? Tap a star</p><div id="stars"></div><p class="note" id="rateMsg" role="status"></p>
+    </div>
+    <button type="button" class="full" id="more">Order more</button>
+  </div>
+</div>
+
+<div id="bar" hidden><button class="primary full" id="openCart"><span id="count"></span><span id="barTotal"></span></button></div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="head"><h2 id="sheetTitle"></h2><button type="button" id="close">Close</button></div>
+  <div id="cartView">
+    <div id="lines"></div>
+    <div class="total"><span>Total</span><span id="total"></span></div>
+    <form id="form">
+      <label for="cust">Your name<input id="cust" autocomplete="name" maxlength="40"></label>
+      <label for="table">Table number<input id="table" inputmode="numeric" maxlength="4"></label>
+      <label for="msg">Note for the kitchen (optional)<input id="msg" maxlength="120"></label>
+      <p class="error" id="error" role="alert"></p>
+      <button class="primary full">Place order</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>
